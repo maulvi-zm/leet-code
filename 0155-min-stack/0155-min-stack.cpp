@@ -2,27 +2,27 @@ class MinStack {
 private:
     stack<int> st;
     stack<int> min_st;
+
 public:
     MinStack() {}
-    
+
     void push(int value) {
         st.push(value);
-        if (min_st.empty() || value < min_st.top()) min_st.push(value);
-        else min_st.push(min_st.top());
+        if (min_st.empty() || value <= min_st.top())
+            min_st.push(value);
     }
-    
+
     void pop() {
+        if (min_st.top() == st.top()) {
+            min_st.pop();
+        }
+
         st.pop();
-        min_st.pop();
     }
-    
-    int top() {
-        return st.top();
-    }
-    
-    int getMin() {
-        return min_st.top();
-    }
+
+    int top() { return st.top(); }
+
+    int getMin() { return min_st.top(); }
 };
 
 /**
